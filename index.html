@@ -67,7 +67,21 @@ footer{color:#8493a9}
 
 .support-strip{position:sticky;top:0;z-index:1000;height:40px;min-height:40px;display:flex;justify-content:center;align-items:center;min-height:32px;padding:5px 14px;background:#101b2b;border-bottom:1px solid #31445e;text-align:center}.support-strip a{color:#e7cf98;font-size:.86rem;font-weight:600;letter-spacing:.015em;text-decoration:none;opacity:.9}.support-strip a:hover,.support-strip a:focus-visible{color:#fff0c2;text-decoration:underline;opacity:1}
 </style><link rel="icon" href="favicon.gif" type="image/gif" sizes="96x96">
-</head><body>
+<style id="marketplace-negotiation-styles">
+.market-alert{background:#243550;border:1px solid #c69d4c;border-left:4px solid #d8ad55;border-radius:9px;padding:13px 16px;margin:14px 0;color:#f7efd9}
+.market-alert button{margin-left:8px}
+.market-badge{display:inline-block;background:#c94a42;color:#fff;border-radius:999px;min-width:19px;padding:2px 6px;margin-left:6px;font-size:11px;text-align:center}
+.market-price-tag{display:inline-block;color:#f1d68f;font-weight:700}
+.market-patience{display:flex;align-items:center;gap:9px;margin:12px 0;color:#d4dbea;font-size:13px}
+.market-patience progress{width:110px;height:12px;accent-color:#d4ac5a}
+.market-actions{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:10px}
+.market-actions label,.market-actions input{max-width:170px}
+.market-actions small{flex-basis:100%}
+.market-counter{background:#17263b;border:1px solid #435873;border-radius:8px;padding:10px}
+.market-notice{border-color:#9c8148}
+#app input[type=number]{max-width:190px}
+@media(max-width:700px){.market-actions{display:grid;grid-template-columns:1fr}.market-actions label,.market-actions input{max-width:none}}
+</style></head><body>
 <div class="support-strip"><a href="https://buymeacoffee.com/Spudtastico" target="_blank" rel="noopener noreferrer">Help me fund a classic car!</a></div>
 <header><div><h1>Northshire Classic Auctions</h1><div class="muted">Fictional North Yorkshire classic-car auction house</div></div><div class="header-tools"><div>Cash <span id="cash" class="money">£750</span></div><label class="audio-control"><input id="mute-toggle" type="checkbox" onchange="setAudio('muted',this.checked)">Mute</label><label class="audio-control">Volume <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.22" oninput="setAudio('volume',this.value)"></label><button class="secondary" onclick="resetSave()" title="Erase this game save and start over">Reset Save</button></div></header><nav id="nav"><button class="active" data-screen="home">Viewing Yard</button><button class="" data-screen="catalogue">Catalogue</button><button class="" data-screen="auction">Auction Room</button><button class="" data-screen="garage">Garage / Workshop</button><button class="" data-screen="ledger">Ledger</button><button class="" data-screen="sales">Sale History</button><button class="" data-screen="howto">How to Play</button></nav><main id="app"><div class="notice"><h2>Week 4 · Day 22</h2><p>One sale each in-game week. Unsold lots carry forward; new lots fill available spaces.</p><button onclick="advanceDay()">Advance one day</button> <span class="week">Next auction in 6 day(s).</span></div><h2>Viewing Yard — Next Auction</h2><div class="grid"><article class="card"><div class="placeholder "><span>🚗</span><small>1985 Fiat Panda 4x4<br>No verified image available</small></div><div class="cardbody"><h3>1985 Fiat Panda 4x4</h3><span class="tag">Small classic</span><p>Guide £3,368–£9,860 · Reserve £3,250</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1312-1-5uo86" data-report-full="false">Basic report £200</button><button data-report-key="1312-1-5uo86" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 7 previous keepers; documentary coverage is estimated at 38% in this simulated lot file.</p><p><b>Service records</b><br>Sparse service paperwork; verify dates and mileage independently.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 28/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(1312)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1980 Yugo 45<br>No verified image available</small></div><div class="cardbody"><h3>1980 Yugo 45</h3><span class="tag">Small classic</span><p>Guide £7,478–£15,560 · Reserve £7,000</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1340-1-4k725" data-report-full="false">Basic report £200</button><button data-report-key="1340-1-4k725" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 7 previous keepers; documentary coverage is estimated at 61% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 74/100; faults are generated for this individual auction example.<br>Age-related paint and trim wear · Check suspension bushes, seals and cooling system</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1340)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1978 Opel Ascona B<br>No verified image available</small></div><div class="cardbody"><h3>1978 Opel Ascona B</h3><span class="tag">Classic</span><p>Guide £8,985–£17,650 · Reserve £7,000</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1351-1-d8xpv" data-report-full="false">Basic report £200</button><button data-report-key="1351-1-d8xpv" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 5 previous keepers; documentary coverage is estimated at 65% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 93/100; faults are generated for this individual auction example.<br>Minor cosmetic marks · Routine service items and rubber seals due</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1351)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1970 Fiat 500<br>No verified image available</small></div><div class="cardbody"><h3>1970 Fiat 500</h3><span class="tag">Small classic</span><p>Guide £2,546–£8,720 · Reserve £2,500</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1307-1-2xfot" data-report-full="false">Basic report £200</button><button data-report-key="1307-1-2xfot" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 7 previous keepers; documentary coverage is estimated at 47% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Some repairs are reported, but a full restoration is not documented.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 49/100; faults are generated for this individual auction example.<br>Local corrosion or old repairs noted · Service work and fluid leaks may be due · Electrical or trim faults reported</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts · Seller-supplied identity and specification records</p></div></details><button class="secondary" onclick="toggleFlag(1307)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1974 Saab 96 V4<br>No verified image available</small></div><div class="cardbody"><h3>1974 Saab 96 V4</h3><span class="tag">Small classic</span><p>Guide £5,613–£16,010 · Reserve £4,750</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1206-1-y8cbh" data-report-full="false">Basic report £200</button><button data-report-key="1206-1-y8cbh" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 2 previous keepers; documentary coverage is estimated at 42% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 73/100; faults are generated for this individual auction example.<br>Age-related paint and trim wear · Check suspension bushes, seals and cooling system</p><p><b>Evidence represented in file</b><br>Partial service invoices</p></div></details><button class="secondary" onclick="toggleFlag(1206)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1977 Ford Granada Mk2 2.8i Ghia X<br>No verified image available</small></div><div class="cardbody"><h3>1977 Ford Granada Mk2 2.8i Ghia X</h3><span class="tag">Classic</span><p>Guide £8,750–£15,250 · Reserve £7,500</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1434-1-j4hwi" data-report-full="false">Basic report £200</button><button data-report-key="1434-1-j4hwi" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 5 previous keepers; documentary coverage is estimated at 66% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 96/100; faults are generated for this individual auction example.<br>Minor cosmetic marks · Routine service items and rubber seals due</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1434)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1973 Porsche 914 2.0<br>No verified image available</small></div><div class="cardbody"><h3>1973 Porsche 914 2.0</h3><span class="tag">Small classic</span><p>Guide £12,326–£15,320 · Reserve £10,750</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1251-1-mwsj1" data-report-full="false">Basic report £200</button><button data-report-key="1251-1-mwsj1" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 3 previous keepers; documentary coverage is estimated at 22% in this simulated lot file.</p><p><b>Service records</b><br>Sparse service paperwork; verify dates and mileage independently.</p><p><b>Originality</b><br>Appears largely original; component numbers have not been independently verified.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 29/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Restoration or repair receipts · Seller-supplied identity and specification records</p></div></details><button class="secondary" onclick="toggleFlag(1251)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1973 Ford USA Capri RS2600<br>No verified image available</small></div><div class="cardbody"><h3>1973 Ford USA Capri RS2600</h3><span class="tag">Performance</span><p>Guide £10,492–£19,740 · Reserve £8,500</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1362-1-mkaju" data-report-full="false">Basic report £200</button><button data-report-key="1362-1-mkaju" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 3 previous keepers; documentary coverage is estimated at 70% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 86/100; faults are generated for this individual auction example.<br>Minor cosmetic marks · Routine service items and rubber seals due</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1362)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1967 Fiat 124 Sport Coupe<br>No verified image available</small></div><div class="cardbody"><h3>1967 Fiat 124 Sport Coupe</h3><span class="tag">Classic</span><p>Guide £6,500–£11,500 · Reserve £5,250</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1458-1-tak1c" data-report-full="false">Basic report £200</button><button data-report-key="1458-1-tak1c" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 5 previous keepers; documentary coverage is estimated at 45% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 26/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(1458)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1968 Triumph Herald 13/60<br>No verified image available</small></div><div class="cardbody"><h3>1968 Triumph Herald 13/60</h3><span class="tag">Classic</span><p>Guide £8,132–£12,540 · Reserve £6,500</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1108-1-rks34" data-report-full="false">Basic report £200</button><button data-report-key="1108-1-rks34" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 5 previous keepers; documentary coverage is estimated at 20% in this simulated lot file.</p><p><b>Service records</b><br>Sparse service paperwork; verify dates and mileage independently.</p><p><b>Originality</b><br>Appears largely original; component numbers have not been independently verified.</p><p><b>Restoration</b><br>Some repairs are reported, but a full restoration is not documented.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 47/100; faults are generated for this individual auction example.<br>Local corrosion or old repairs noted · Service work and fluid leaks may be due · Electrical or trim faults reported</p><p><b>Evidence represented in file</b><br>Restoration or repair receipts · Seller-supplied identity and specification records</p></div></details><button class="secondary" onclick="toggleFlag(1108)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1981 Ford Fiesta XR2 Mk1<br>No verified image available</small></div><div class="cardbody"><h3>1981 Ford Fiesta XR2 Mk1</h3><span class="tag">Performance</span><p>Guide £8,500–£14,000 · Reserve £7,750</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1010-1-nbjkx" data-report-full="false">Basic report £200</button><button data-report-key="1010-1-nbjkx" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 6 previous keepers; documentary coverage is estimated at 45% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 32/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts · Seller-supplied identity and specification records</p></div></details><button class="secondary" onclick="toggleFlag(1010)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1988 Subaru XT<br>No verified image available</small></div><div class="cardbody"><h3>1988 Subaru XT</h3><span class="tag">Classic</span><p>Guide £12,821–£22,970 · Reserve £11,750</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="1379-3-xf8yw" data-report-full="false">Basic report £200</button><button data-report-key="1379-3-xf8yw" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 4 previous keepers; documentary coverage is estimated at 68% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Some repairs are reported, but a full restoration is not documented.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 62/100; faults are generated for this individual auction example.<br>Age-related paint and trim wear · Check suspension bushes, seals and cooling system</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1379)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1992 Mitsubishi 3000GT<br>No verified image available</small></div><div class="cardbody"><h3>1992 Mitsubishi 3000GT</h3><span class="tag">Classic</span><p>Guide £10,750–£19,250 · Reserve £10,250</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="consign-1773-3-pq2iv" data-report-full="false">Basic report £200</button><button data-report-key="consign-1773-3-pq2iv" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 3 previous keepers; documentary coverage is estimated at 85% in this simulated lot file.</p><p><b>Service records</b><br>A substantial but incomplete invoice trail is represented.</p><p><b>Originality</b><br>Modifications or replacement components are reported; specification needs checking.</p><p><b>Restoration</b><br>No major restoration is claimed; routine age-related work may have been carried out.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 81/100; faults are generated for this individual auction example.<br>Minor cosmetic marks · Routine service items and rubber seals due</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history</p></div></details><button class="secondary" onclick="toggleFlag(1773)">★ Flag to bid</button></div></article></div><h2 class="section">Restoration Projects · future sale candidates</h2><div class="grid"><article class="card"><div class="placeholder "><span>🚗</span><small>1972 Jaguar XJ6 Series I<br>No verified image available</small></div><div class="cardbody"><h3>1972 Jaguar XJ6 Series I</h3><span class="tag">Full restoration</span><span class="tag">PROJECT</span><p>Guide £1,800–£3,500</p><p class="muted">Reference model. Condition depends on the individual auction example.</p><button class="secondary" onclick="toggleFlag(101)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1970 Ford Cortina 1600E<br>No verified image available</small></div><div class="cardbody"><h3>1970 Ford Cortina 1600E</h3><span class="tag">Full restoration</span><span class="tag">PROJECT</span><p>Guide £2,500–£5,000 · Reserve £0</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="102" data-report-full="false">Basic report £200</button><button data-report-key="102" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 4 previous keepers; documentary coverage is estimated at 59% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 12/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(102)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1971 Triumph TR6<br>No verified image available</small></div><div class="cardbody"><h3>1971 Triumph TR6</h3><span class="tag">Full restoration</span><span class="tag">PROJECT</span><p>Guide £1,800–£4,500 · Reserve £0</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="103" data-report-full="false">Basic report £200</button><button data-report-key="103" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 7 previous keepers; documentary coverage is estimated at 43% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 20/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(103)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1974 Ford Escort RS2000 Mk1<br>No verified image available</small></div><div class="cardbody"><h3>1974 Ford Escort RS2000 Mk1</h3><span class="tag">Full restoration</span><span class="tag">PROJECT</span><p>Guide £6,000–£10,000 · Reserve £0</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="104" data-report-full="false">Basic report £200</button><button data-report-key="104" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 4 previous keepers; documentary coverage is estimated at 48% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 10/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(104)">★ Flag to bid</button></div></article><article class="card"><div class="placeholder "><span>🚗</span><small>1977 Land Rover Series III 88<br>No verified image available</small></div><div class="cardbody"><h3>1977 Land Rover Series III 88</h3><span class="tag">Full restoration</span><span class="tag">PROJECT</span><p>Guide £1,800–£3,500 · Reserve £0</p><details class="notice report"><summary>Condition reports</summary><p>Basic: not purchased · Full: not purchased</p><button data-report-key="105" data-report-full="false">Basic report £200</button><button data-report-key="105" data-report-full="true">Full report £750</button><details class="condition-guide"><summary>Condition guide</summary><p><b>80–100:</b> Presentable or well sorted.</p><p><b>60–79:</b> Usable; maintenance or cosmetic work likely.</p><p><b>40–59:</b> Significant faults or restoration work expected.</p><p><b>Below 40:</b> Major project; inspect identity and structure carefully.</p><p class="muted">Game estimates only; not a professional survey.</p></details></details><details class="lot-dossier"><summary>Lot dossier · ownership, originality &amp; evidence</summary><p class="dossier-note">Simulated history for this game example; it is not a verified record for a real chassis or registration.</p><div class="dossier-grid"><p><b>Ownership &amp; provenance</b><br>Seller-declared 4 previous keepers; documentary coverage is estimated at 57% in this simulated lot file.</p><p><b>Service records</b><br>Some service invoices are represented, with gaps between entries.</p><p><b>Originality</b><br>A mixture of original and replacement parts is reported.</p><p><b>Restoration</b><br>Project condition; no complete restoration is recorded.</p><p><b>Condition &amp; known faults</b><br>Simulated condition score 25/100; faults are generated for this individual auction example.<br>Structural corrosion requires close inspection · Engine leaks or poor running reported · Brake and suspension overhaul likely</p><p><b>Evidence represented in file</b><br>Partial service invoices · Selected MOT history · Restoration or repair receipts</p></div></details><button class="secondary" onclick="toggleFlag(105)">★ Flag to bid</button></div></article></div></main><footer>Catalogue years and guide values are inherited from the legacy game and should be treated as approximate pending source-by-source historical verification. Vehicle photos are shown only where a model-specific reference is available; otherwise a labelled fallback is used.</footer><script>(() => {
 'use strict';
@@ -217,4 +231,340 @@ window.sellCar=i=>{const c=state.inventory[i];if(!c)return;const price=Math.roun
 window.consignCar=i=>{const c=state.inventory[i];if(!c)return alert('That vehicle is no longer in your garage.');if(state.nextAuctionLots.some(x=>x.sourceVehicleId===c.id)||state.consigned.some(x=>x.sourceVehicleId===c.id))return alert('This vehicle is already consigned.');const estimate=Math.round(market(c)/250)*250,input=document.querySelector('#reserve-'+i),answer=input?String(input.value||'').trim():'';const reserve=answer===''?0:Number(answer.replace(/[£,\s]/g,''));if(!Number.isFinite(reserve)||reserve<0)return alert('Enter a valid reserve price or leave it blank.');if(!confirm('Confirm consignment of '+c.year+' '+c.make+' '+c.model+'? Estimate '+fmt(estimate)+'. Reserve '+(reserve?fmt(reserve):'none')+'. Seller commission is 5% of the hammer price if sold. No money is paid until the auction sells the car.'))return;ensureDossier(c);state.inventory.splice(i,1);state.nextAuctionLots=state.nextAuctionLots.filter(x=>x.make!==c.make||x.model!==c.model);state.unsold=state.unsold.filter(x=>x.make!==c.make||x.model!==c.model);state.consigned=state.consigned.filter(x=>x.sourceVehicleId!==c.id);const lot={...c,sellerLot:true,sourceVehicleId:c.id,instanceId:'consign-'+c.id+'-'+state.week+'-'+Math.random().toString(36).slice(2,7),reserve,playerReserveSet:true,estimate};state.nextAuctionLots.unshift(lot);state.consigned.unshift(lot);state.log.unshift('Consigned '+c.year+' '+c.make+' '+c.model+' at estimated '+fmt(estimate)+'; reserve '+(reserve?fmt(reserve):'none')+'.');save();render()};window.consignStoredCar=i=>{const c=state.storage[i];if(!c)return;state.storage.splice(i,1);state.inventory.push(c);window.consignCar(state.inventory.length-1);if(!state.nextAuctionLots.some(x=>x.sourceVehicleId===c.id)){state.inventory=state.inventory.filter(x=>x!==c);state.storage.splice(i,0,c);render()}};window.storeCar=i=>{const c=state.inventory.splice(i,1)[0];if(c)state.storage.push(c);render()};window.retrieveCar=i=>{const c=state.storage.splice(i,1)[0];if(c)state.inventory.push(c);render()};window.sellStored=i=>{const c=state.storage.splice(i,1)[0];if(c){const p=Math.round(market(c)/250)*250;state.cash+=p;state.log.unshift('Sold stored '+c.year+' '+c.make+' '+c.model+' for '+fmt(p)+'.')}render()};
 window.restoreCar=(i,tier)=>{const c=state.inventory[i];if(!c)return;const tiers={refresh:[.3,4,7,72,82],recommission:[.65,8,14,84,93],full:[1,18,32,96,100]},[ratio,min,max,lo,hi]=tiers[tier]||tiers.recommission,cost=Math.max(500,Math.round((c.repair||5000)*ratio/250)*250);if(state.cash<cost)return alert('Not enough cash for this restoration.');state.cash-=cost;state.inventory.splice(i,1);const days=rand(min,max);state.restoring.push({...c,daysLeft:days,restoreTarget:rand(lo,hi),restoreCost:cost,restoreTier:tier});state.log.unshift(tier+' started on '+c.year+' '+c.make+' '+c.model+' for '+fmt(cost)+'.');render()};
 window.addEventListener('beforeunload',save);if(!state.auction)roster();render();
+function ensureMarketplaceState(){
+  let changed=false;
+  for(const key of ['marketplaceListings','playerMarketListings','marketNotifications']){
+    if(!Array.isArray(state[key])){state[key]=[];changed=true}
+  }
+  if(typeof state.marketplaceSeeded!=='boolean'){state.marketplaceSeeded=false;changed=true}
+  if(!Number.isFinite(state.marketplaceRefreshWeek)){state.marketplaceRefreshWeek=state.week||1;changed=true}
+  if(changed)save();
+}
+
+function marketClamp(value,min=0,max=100){return Math.max(min,Math.min(max,value))}
+function marketRandom(min,max){return min+Math.random()*(max-min)}
+function marketRound(value){return Math.max(250,Math.round(value/250)*250)}
+function marketVehicleKey(car){return String(car.instanceId||car.id)}
+function marketNicheScore(car){
+  const make=String(car.make||''),model=String(car.model||''),text=make+' '+model;
+  let score=Math.max(0,((Number(car.rarity)||1)-.75)*28);
+  if(/Saab|Lancia|Simca|Sunbeam|Reliant|Bristol|Jensen|Citro[eë]n|TVR|Lotus|Alfa Romeo|Facel Vega|Iso/i.test(make))score+=20;
+  if(/Turbo|GTI|V12|Rally|Sport|GTE|Viggen|Espada|SP2|Vitesse|Aero|V8/i.test(text))score+=12;
+  if(/limited|special|homologation|estate|shooting brake|convertible/i.test(text))score+=6;
+  if((Number(car.originality)||80)>=90)score+=5;
+  return marketClamp(score);
+}
+function marketDemandScore(car){
+  const broad=Number(car.pop)||55,niche=marketNicheScore(car),weekWave=Math.sin(((Number(car.id)||1)+state.week)*.31)*7;
+  return marketClamp(broad+niche*.16+weekWave);
+}
+function marketFairValue(car){
+  const baseline=market(car),demand=marketDemandScore(car);
+  return marketRound(baseline*(1+(demand-55)*.00075));
+}
+function marketDemandLabel(car){
+  const broad=Number(car.pop)||55,niche=marketNicheScore(car);
+  if(broad>=70)return 'Broad appeal · strong interest';
+  if(niche>=48)return 'Specialist following · niche interest';
+  if(broad>=45)return 'Steady general interest';
+  return 'Niche market · fewer likely buyers';
+}
+function marketAskLabel(ask,fair){
+  const ratio=ask/Math.max(250,fair);
+  if(ratio<=.89)return 'Possible bargain';
+  if(ratio<=1.12)return 'Fair asking price';
+  return 'Optimistic asking price';
+}
+function marketSellerMood(listing){
+  if(listing.patience<=0)return 'Price firm';
+  if(listing.patience===1)return 'Close to walking away';
+  if(listing.patience<=3)return 'Cautious';
+  return 'Patient';
+}
+function marketBuyerLabel(car){
+  const make=String(car.make||'');
+  if(marketNicheScore(car)>=48&&Math.random()<.72)return 'a marque enthusiast';
+  if((Number(car.pop)||55)>=70)return Math.random()<.5?'a local classic-car buyer':'a collector';
+  if(car.project||Number(car.condition)<55)return 'a restoration buyer';
+  if(/Jaguar|Porsche|Ferrari|Aston|Bentley|Rolls-Royce/i.test(make))return 'a specialist collector';
+  return 'a classic-car enthusiast';
+}
+
+function createMarketplaceListing(base){
+  const car={...base,instanceId:'market-'+base.id+'-'+state.week+'-'+Math.random().toString(36).slice(2,8),condition:Math.round(marketRandom(38,97)),provenance:Math.round(marketRandom(45,97)),originality:Math.round(marketRandom(50,100)),restorationQuality:Math.round(marketRandom(48,98)),sellerLot:false};
+  ensureDossier(car);
+  const fair=marketFairValue(car),roll=Math.random();
+  let multiplier,priceStyle;
+  if(roll<.22){multiplier=marketRandom(.75,.89);priceStyle='bargain'}
+  else if(roll<.76){multiplier=marketRandom(.92,1.10);priceStyle='fair'}
+  else{multiplier=marketRandom(1.17,1.38);priceStyle='optimistic'}
+  const askingPrice=marketRound(fair*multiplier),demand=marketDemandScore(car);
+  const flexibility=marketClamp(.82-(demand-50)*.0012+marketRandom(-.04,.07),.68,.91);
+  const sellerFloor=marketRound(Math.min(askingPrice*.96,fair*flexibility));
+  const patience=Math.floor(marketRandom(3,7));
+  return {...car,marketListingId:'npc-'+car.instanceId,askingPrice,sellerFloor,priceStyle,marketFairValue:fair,marketDemand:demand,patience,maxPatience:patience,lastCounter:0,marketCreatedDay:state.day};
+}
+function ensureMarketplaceListings(refresh=false){
+  ensureMarketplaceState();
+  if(!state.marketplaceSeeded){
+    state.marketplaceSeeded=true;
+    fillMarketplace(12);
+    state.marketplaceRefreshWeek=state.week;
+    save();
+    return;
+  }
+  if(refresh){
+    state.marketplaceListings=state.marketplaceListings.filter(listing=>state.day-(listing.marketCreatedDay||state.day)<28);
+    fillMarketplace(8);
+    state.marketplaceRefreshWeek=state.week;
+    save();
+  }
+}
+function fillMarketplace(target){
+  const used=new Set(state.marketplaceListings.map(x=>String(x.id)));
+  let pool=CARS.filter(car=>!used.has(String(car.id)));
+  while(state.marketplaceListings.length<target&&pool.length){
+    let total=pool.reduce((sum,car)=>sum+.45+(Number(car.pop)||55)/100,0),needle=Math.random()*total,choice=pool[0];
+    for(const car of pool){needle-=.45+(Number(car.pop)||55)/100;if(needle<=0){choice=car;break}}
+    state.marketplaceListings.push(createMarketplaceListing(choice));
+    used.add(String(choice.id));pool=pool.filter(car=>String(car.id)!==String(choice.id));
+  }
+}
+
+function listPlayerCar(index,askingPrice){
+  ensureMarketplaceState();
+  const car=state.inventory[Number(index)];
+  if(!car)return alert('That vehicle is no longer in your garage.');
+  const key=marketVehicleKey(car);
+  if(state.playerMarketListings.some(listing=>listing.sourceVehicleId===key))return alert('This vehicle is already listed on the marketplace.');
+  if(state.consigned.some(item=>marketVehicleKey(item)===key)||state.nextAuctionLots.some(item=>item.sellerLot&&String(item.sourceVehicleId)===String(car.id)))return alert('Remove the auction consignment before listing this vehicle privately.');
+  const ask=Number(askingPrice);
+  if(!Number.isFinite(ask)||ask<250)return alert('Enter an asking price of at least £250.');
+  const rounded=marketRound(ask);
+  if(!confirm('List '+car.year+' '+car.make+' '+car.model+' for '+fmt(rounded)+'? A 3% marketplace fee is charged only if it sells. The car stays yours while listed.'))return;
+  state.playerMarketListings.push({id:'player-'+key+'-'+state.week+'-'+Math.random().toString(36).slice(2,7),sourceVehicleId:key,askingPrice:rounded,listedDay:state.day,lastContactDay:state.day-2,interestCount:0});
+  state.log.unshift('Listed '+car.year+' '+car.make+' '+car.model+' privately for '+fmt(rounded)+'.');
+  save();render();
+}
+function removePlayerMarketListing(id){
+  const listing=state.playerMarketListings.find(item=>item.id===String(id));
+  if(!listing)return;
+  state.marketNotifications.filter(note=>note.listingId===listing.id&&note.status==='pending').forEach(note=>{note.status='withdrawn';note.message='The listing was withdrawn.'});
+  state.playerMarketListings=state.playerMarketListings.filter(item=>item.id!==listing.id);
+  state.log.unshift('Removed a private marketplace listing. The vehicle remains in your garage.');
+  save();render();
+}
+function tickPlayerMarketplace(){
+  ensureMarketplaceState();
+  state.marketNotifications.forEach(note=>{if(note.status==='pending'&&state.day-(note.day||state.day)>=8){note.status='expired';note.message='The buyer moved on.'}});
+  for(const listing of state.playerMarketListings.slice()){
+    const car=state.inventory.find(item=>marketVehicleKey(item)===listing.sourceVehicleId);
+    if(!car){state.playerMarketListings=state.playerMarketListings.filter(item=>item.id!==listing.id);continue}
+    if(state.day-(listing.lastContactDay||0)<2)continue;
+    const fair=marketFairValue(car),demand=marketDemandScore(car),niche=marketNicheScore(car),ratio=listing.askingPrice/fair;
+    let chance=.025+demand*.00105+niche*.00038;
+    if(ratio>1.18)chance*=.72;
+    else if(ratio<.92)chance*=1.12;
+    chance=marketClamp(chance,.025,.19);
+    listing.lastContactDay=state.day;
+    if(Math.random()>chance)continue;
+    const buyer=marketBuyerLabel(car),buyerMax=marketRound(fair*(.88+Math.random()*.18+niche*.00045));
+    const offer=marketRound(Math.min(listing.askingPrice,fair*(.76+Math.random()*.18+niche*.0005)));
+    const note={id:'interest-'+state.day+'-'+Math.random().toString(36).slice(2,8),listingId:listing.id,sourceVehicleId:listing.sourceVehicleId,vehicleId:car.id,vehicle:car.year+' '+car.make+' '+car.model,buyer,offerPrice:offer,buyerMax,counterRounds:0,day:state.day,week:state.week,status:'pending',message:'A potential customer is interested and has made an offer.'};
+    listing.interestCount=(listing.interestCount||0)+1;
+    state.marketNotifications.unshift(note);
+    state.marketNotifications=state.marketNotifications.slice(0,60);
+    state.log.unshift('Potential marketplace customer for '+note.vehicle+'. Offer '+fmt(offer)+'.');
+    sfx('interest');
+  }
+}
+function finishPrivateSale(listing,note,gross){
+  const car=state.inventory.find(item=>marketVehicleKey(item)===listing.sourceVehicleId);
+  if(!car)return alert('The listed vehicle is no longer available.');
+  const hammer=marketRound(gross),fee=Math.round(hammer*.03),net=hammer-fee;
+  state.cash+=net;
+  state.inventory=state.inventory.filter(item=>marketVehicleKey(item)!==listing.sourceVehicleId);
+  state.playerMarketListings=state.playerMarketListings.filter(item=>item.id!==listing.id);
+  state.marketNotifications.filter(item=>item.listingId===listing.id&&item.status==='pending').forEach(item=>{item.status='sold';item.message='The vehicle has sold to another customer.'});
+  if(note){note.status='accepted';note.message='Offer accepted. Net proceeds: '+fmt(net)+'.'}
+  state.sales.push({week:state.week,vehicleId:car.id,year:car.year,make:car.make,model:car.model,vehicle:car.year+' '+car.make+' '+car.model,seller:'Player',buyer:note?note.buyer:'Private buyer',purchase:0,highest:hammer,reserve:0,sold:true,hammer,fees:fee,net,result:'Sold · private marketplace'});
+  state.log.unshift('Private sale: '+car.year+' '+car.make+' '+car.model+' sold for '+fmt(hammer)+'; fee '+fmt(fee)+', net '+fmt(net)+'.');
+  save();render();
+}
+function replyToMarketplaceCustomer(id,action,amount){
+  const note=state.marketNotifications.find(item=>item.id===String(id)&&item.status==='pending');
+  if(!note)return alert('That buyer is no longer waiting for a reply.');
+  const listing=state.playerMarketListings.find(item=>item.id===note.listingId);
+  if(!listing)return alert('This private listing has ended.');
+  if(action==='accept')return finishPrivateSale(listing,note,note.offerPrice);
+  if(action==='decline'){note.status='declined';note.message='You declined the offer.';save();render();return}
+  const counter=Number(amount);
+  if(!Number.isFinite(counter)||counter<=note.offerPrice||counter<250)return alert('Your counter-offer must be higher than the buyer’s offer.');
+  const max=Number(note.buyerMax)||note.offerPrice;
+  if(counter>max){note.status='declined';note.message='The buyer could not meet your counter and withdrew.';save();render();return}
+  const gap=Math.max(1,max-note.offerPrice),acceptChance=marketClamp(.30+.62*(1-(counter-note.offerPrice)/gap),.3,.94);
+  if(Math.random()<acceptChance)return finishPrivateSale(listing,note,counter);
+  const improved=marketRound(Math.min(counter,note.offerPrice+(max-note.offerPrice)*.56));
+  if(improved<=note.offerPrice){note.status='declined';note.message='The buyer ended negotiations.'}
+  else{note.offerPrice=improved;note.counterRounds++;note.day=state.day;note.message='The buyer improved their offer to '+fmt(improved)+'. You can accept, counter, or decline.'}
+  save();render();
+}
+
+function buyMarketplaceListing(id,price,negotiated=false){
+  const listing=state.marketplaceListings.find(item=>item.marketListingId===String(id));
+  if(!listing)return alert('This listing is no longer available.');
+  const amount=marketRound(price||listing.askingPrice);
+  if(amount<listing.askingPrice&&!negotiated)return alert('Use Make an Offer to negotiate below the asking price.');
+  if(state.cash<amount)return alert('Not enough cash to buy this vehicle.');
+  if(!confirm('Buy '+listing.year+' '+listing.make+' '+listing.model+' for '+fmt(amount)+'?'))return;
+  state.cash-=amount;
+  state.marketplaceListings=state.marketplaceListings.filter(item=>item.marketListingId!==listing.marketListingId);
+  const owned={...listing,purchase:amount,sellerLot:false,marketListingId:undefined,sellerFloor:undefined,priceStyle:undefined,patience:undefined,maxPatience:undefined,lastCounter:undefined,instanceId:'owned-market-'+listing.id+'-'+state.day+'-'+Math.random().toString(36).slice(2,6)};
+  state.inventory.push(owned);
+  state.sales.push({week:state.week,vehicleId:owned.id,year:owned.year,make:owned.make,model:owned.model,vehicle:owned.year+' '+owned.make+' '+owned.model,seller:'Marketplace seller',buyer:'Player',purchase:amount,highest:amount,reserve:0,sold:true,hammer:amount,fees:0,net:0,result:'Purchased · private marketplace'});
+  state.log.unshift('Bought '+owned.year+' '+owned.make+' '+owned.model+' from the marketplace for '+fmt(amount)+'.');
+  save();render();
+}
+function makeMarketplaceOffer(id,amount){
+  const listing=state.marketplaceListings.find(item=>item.marketListingId===String(id));
+  if(!listing)return alert('This listing is no longer available.');
+  const offer=marketRound(Number(amount));
+  if(!Number.isFinite(Number(amount))||offer<250)return alert('Enter a valid offer.');
+  if(offer>=listing.askingPrice)return buyMarketplaceListing(id,listing.askingPrice);
+  if(state.cash<offer)return alert('Your offer is higher than your available cash.');
+  if(listing.patience<=0)return alert('The seller’s patience has run out. The asking price is still available.');
+  const floor=listing.sellerFloor,ask=listing.askingPrice;
+  if(offer>=floor){
+    const chance=marketClamp(.38+.44*(offer-floor)/Math.max(1,ask-floor)+.035*(listing.maxPatience-listing.patience),.38,.88);
+    if(Math.random()<chance)return buyMarketplaceListing(id,offer,true);
+  }
+  const penalty=offer/ask<.62?2:1;
+  listing.patience=Math.max(0,listing.patience-penalty);
+  if(listing.patience===0){listing.lastCounter=0;state.log.unshift('A marketplace seller ended negotiations on '+listing.year+' '+listing.make+' '+listing.model+'.')}
+  else{
+    listing.lastCounter=marketRound(Math.min(ask,Math.max(floor,offer+(ask-offer)*.58)));
+    state.log.unshift('Seller countered at '+fmt(listing.lastCounter)+' for '+listing.year+' '+listing.make+' '+listing.model+'.');
+  }
+  save();render();
+}
+function acceptMarketplaceCounter(id){
+  const listing=state.marketplaceListings.find(item=>item.marketListingId===String(id));
+  if(!listing||!listing.lastCounter)return alert('There is no active counter-offer.');
+  if(state.cash<listing.lastCounter)return alert('Not enough cash to accept this counter-offer.');
+  buyMarketplaceListing(id,listing.lastCounter,true);
+}
+
+function marketplaceNotificationMarkup(note){
+  const listing=state.playerMarketListings.find(item=>item.id===note.listingId),car=state.inventory.find(item=>marketVehicleKey(item)===note.sourceVehicleId);
+  const active=note.status==='pending'&&listing&&car;
+  return '<article class="card market-notice"><div class="cardbody"><h3>Potential customer · '+esc(note.vehicle)+'</h3><p>'+esc(note.buyer||'A buyer')+' has shown interest. '+esc(note.message||'')+'</p>'+(note.status==='pending'?'<p>Offer: <b>'+fmt(note.offerPrice)+'</b> · Day '+note.day+'</p>':'<p class="muted">'+esc(note.status)+'</p>')+(active?'<div class="market-actions"><button data-market-action="reply-accept" data-market-id="'+esc(note.id)+'">Accept offer</button><label>Counter <input type="number" min="250" step="250" id="market-counter-'+esc(note.id)+'" value="'+marketRound(Math.max(note.offerPrice+250,(listing.askingPrice+note.offerPrice)/2))+'"></label><button class="secondary" data-market-action="reply-counter" data-market-id="'+esc(note.id)+'">Counter</button><button class="secondary" data-market-action="reply-decline" data-market-id="'+esc(note.id)+'">Decline</button></div>':'')+'</div></article>';
+}
+function marketplaceView(){
+  ensureMarketplaceListings(false);
+  const pending=state.marketNotifications.filter(note=>note.status==='pending');
+  const notifications=state.marketNotifications.slice(0,12);
+  const ownListings=state.playerMarketListings.map(listing=>{
+    const car=state.inventory.find(item=>marketVehicleKey(item)===listing.sourceVehicleId);
+    if(!car)return '';
+    const fair=marketFairValue(car),niche=marketNicheScore(car);
+    return '<article class="card">'+image(car)+'<div class="cardbody"><h3>'+esc(car.year+' '+car.make+' '+car.model)+'</h3><p>Asking '+fmt(listing.askingPrice)+' · estimate '+fmt(fair)+' · 3% fee if sold</p><p>'+marketDemandLabel(car)+' · specialist interest '+(niche>=48?'strong':niche>=25?'possible':'limited')+'</p><p>'+listing.interestCount+' potential customer contact(s)</p><button class="secondary" data-market-action="unlist" data-market-id="'+esc(listing.id)+'">Remove listing</button></div></article>';
+  }).join('');
+  const ownCars=state.inventory.map((car,index)=>{
+    const key=marketVehicleKey(car),listing=state.playerMarketListings.find(item=>item.sourceVehicleId===key);
+    const suggested=marketRound(marketFairValue(car)),locked=!!listing||state.consigned.some(item=>marketVehicleKey(item)===key)||state.nextAuctionLots.some(item=>item.sellerLot&&String(item.sourceVehicleId)===String(car.id));
+    return '<article class="card">'+image(car)+'<div class="cardbody"><h3>'+esc(car.year+' '+car.make+' '+car.model)+'</h3><p>Estimated private-sale value: '+fmt(suggested)+' · '+marketDemandLabel(car)+'</p>'+(listing?'<p>Already listed for '+fmt(listing.askingPrice)+'. Remove that listing before changing the price.</p>':'<label>Asking price <input type="number" min="250" step="250" id="private-ask-'+index+'" value="'+suggested+'"></label><button data-market-action="list-car" data-market-index="'+index+'" '+(locked?'disabled':'')+'>List privately</button><small>3% fee only if sold. The car remains yours while listed.</small>')+'</div></article>';
+  }).join('');
+  const npcListings=state.marketplaceListings.map(listing=>{
+    const fair=marketFairValue(listing),tag=marketAskLabel(listing.askingPrice,fair),mood=marketSellerMood(listing);
+    const counter=listing.lastCounter?'<p class="market-counter">Seller counter-offer: <b>'+fmt(listing.lastCounter)+'</b> <button class="secondary" data-market-action="accept-counter" data-market-id="'+esc(listing.marketListingId)+'">Accept counter</button></p>':'';
+    return '<article class="card">'+image(listing)+'<div class="cardbody"><h3>'+esc(listing.year+' '+listing.make+' '+listing.model)+'</h3><p><b>Asking '+fmt(listing.askingPrice)+'</b> · estimate '+fmt(fair)+' · <span class="market-price-tag">'+tag+'</span></p><p>'+marketDemandLabel(listing)+' · specialist interest '+(marketNicheScore(listing)>=48?'strong':marketNicheScore(listing)>=25?'possible':'limited')+'</p><p>Condition '+Math.round(listing.condition)+'/100 · provenance '+Math.round(listing.provenance)+'/100</p><label class="market-patience">Seller patience: '+mood+' <progress value="'+listing.patience+'" max="'+listing.maxPatience+'"></progress> '+listing.patience+'/'+listing.maxPatience+'</label>'+counter+'<div class="market-actions"><label>Your offer <input type="number" min="250" step="250" id="seller-offer-'+esc(listing.marketListingId)+'" value="'+marketRound(Math.min(listing.askingPrice-250,listing.lastCounter||listing.askingPrice*.88))+'"></label><button data-market-action="offer" data-market-id="'+esc(listing.marketListingId)+'" '+(listing.patience<=0?'disabled':'')+'>Make offer</button><button class="secondary" data-market-action="buy-now" data-market-id="'+esc(listing.marketListingId)+'">Buy at asking price</button></div></div></article>';
+  }).join('');
+  return '<div class="notice"><h2>Vehicle Marketplace</h2><p>Buy privately and negotiate with sellers. Prices vary: some are keenly priced, others are optimistic. Offers depend on condition, provenance, broad demand and specialist interest.</p><p>Cash available: <b>'+fmt(state.cash)+'</b> · Marketplace listings refresh as weeks pass.</p></div>'+(pending.length?'<div class="market-alert"><b>'+pending.length+' potential customer notification(s)</b><p>Review offers, counter, accept or decline. A customer never buys your car without your agreement.</p></div>':'')+'<h2 class="section">Potential customers for your cars</h2><div class="grid">'+(notifications.length?notifications.map(marketplaceNotificationMarkup).join(''):'<p class="muted">No marketplace enquiries yet. Private listings can attract broader buyers or marque specialists as days pass.</p>')+'</div><h2 class="section">Your private listings</h2><div class="grid">'+(ownListings||'<p class="muted">You have no private listings. List a garage car below to invite offers.</p>')+'</div><h2 class="section">List one of your cars</h2><div class="grid">'+(ownCars||'<p class="muted">No cars are currently available to list privately.</p>')+'</div><h2 class="section">Cars available from other sellers</h2><div class="grid">'+(npcListings||'<p class="muted">No active listings. More will appear as the market turns over.</p>')+'</div>';
+}
+function marketplaceClick(event){
+  const button=event.target.closest?.('[data-market-action]');
+  if(!button)return;
+  event.preventDefault();
+  const action=button.dataset.marketAction,id=button.dataset.marketId;
+  if(action==='list-car'){
+    const input=document.getElementById('private-ask-'+button.dataset.marketIndex);
+    listPlayerCar(Number(button.dataset.marketIndex),input?.value);
+  }else if(action==='unlist')removePlayerMarketListing(id);
+  else if(action==='offer')makeMarketplaceOffer(id,document.getElementById('seller-offer-'+id)?.value);
+  else if(action==='buy-now'){
+    const listing=state.marketplaceListings.find(item=>item.marketListingId===id);
+    if(listing)buyMarketplaceListing(id,listing.askingPrice);
+  }else if(action==='accept-counter')acceptMarketplaceCounter(id);
+  else if(action==='reply-accept')replyToMarketplaceCustomer(id,'accept');
+  else if(action==='reply-decline')replyToMarketplaceCustomer(id,'decline');
+  else if(action==='reply-counter')replyToMarketplaceCustomer(id,'counter',document.getElementById('market-counter-'+id)?.value);
+}
+
+function marketplaceNavMarkup(){
+  const nav=document.querySelector('#nav');
+  if(!nav)return;
+  const count=state.marketNotifications.filter(note=>note.status==='pending').length;
+  nav.innerHTML=nav.innerHTML.replace(/<button[^>]*data-screen="marketplace"[^>]*>[\s\S]*?<\/button>/g,'');
+  const button='<button class="'+(state.screen==='marketplace'?'active':'')+'" data-screen="marketplace">Marketplace'+(count?'<span class="market-badge">'+count+'</span>':'')+'</button>';
+  const yardButton=/(<button\b[^>]*data-screen="home"[^>]*>[\s\S]*?<\/button>)/;
+  nav.innerHTML=yardButton.test(nav.innerHTML)?nav.innerHTML.replace(yardButton,match=>match+button):nav.innerHTML+button;
+}
+function marketplaceHomeAlert(){
+  const count=state.marketNotifications.filter(note=>note.status==='pending').length;
+  return count?'<div class="market-alert"><b>'+count+' potential customer notification(s)</b> · <button data-screen="marketplace">View marketplace offers</button></div>':'';
+}
+
+ensureMarketplaceState();
+const renderBeforeMarketplace=render;
+render=function(){
+  ensureMarketplaceState();
+  renderBeforeMarketplace();
+  if(state.screen==='marketplace')document.querySelector('#app').innerHTML=marketplaceView();
+  else if(state.screen==='home')document.querySelector('#app').innerHTML=marketplaceHomeAlert()+document.querySelector('#app').innerHTML;
+  else if(state.screen==='howto')document.querySelector('#app').innerHTML+='<article class="card cardbody"><h2>Marketplace buying and selling</h2><p>Private marketplace cars have different asking prices. Compare the estimate, condition and provenance before making an offer. Some sellers are keen to deal; others have little patience. Very low offers use up more patience. If a seller walks away, the listed asking price remains available through Buy at asking price.</p><p>To sell privately, list a car from the Marketplace screen. It stays in your garage and cannot be restored, stored or consigned until you remove the listing. Potential buyers arrive as notifications over in-game days; accept, counter or decline each offer. A 3% fee is charged only when your private sale completes.</p><p>Popularity affects how many buyers may notice a car. Specialist interest can bring an enthusiast for a rare model or particular specification, even when general demand is modest. Weekly demand shifts are gradual, and an interested buyer is never guaranteed.</p></article>';
+  marketplaceNavMarkup();
+};
+window.render=render;
+document.addEventListener('click',marketplaceClick);
+
+window.listPlayerCar=listPlayerCar;
+window.removePlayerMarketListing=removePlayerMarketListing;
+window.makeMarketplaceOffer=makeMarketplaceOffer;
+window.acceptMarketplaceCounter=acceptMarketplaceCounter;
+window.buyMarketplaceListing=buyMarketplaceListing;
+window.replyToMarketplaceCustomer=replyToMarketplaceCustomer;
+window.marketplaceView=marketplaceView;
+
+const advanceDayBeforeMarketplace=window.advanceDay;
+window.advanceDay=function(){
+  const oldDay=state.day,oldWeek=state.week;
+  advanceDayBeforeMarketplace();
+  if(state.day===oldDay)return;
+  ensureMarketplaceState();
+  if(state.week!==oldWeek)ensureMarketplaceListings(true);
+  tickPlayerMarketplace();
+  save();render();
+};
+const storeCarBeforeMarketplace=window.storeCar;
+window.storeCar=i=>{
+  const car=state.inventory[Number(i)];
+  if(car&&state.playerMarketListings.some(item=>item.sourceVehicleId===marketVehicleKey(car)))return alert('Remove this car’s marketplace listing before storing it.');
+  return storeCarBeforeMarketplace(i);
+};
+const restoreCarBeforeMarketplace=window.restoreCar;
+window.restoreCar=(i,tier)=>{
+  const car=state.inventory[Number(i)];
+  if(car&&state.playerMarketListings.some(item=>item.sourceVehicleId===marketVehicleKey(car)))return alert('Remove this car’s marketplace listing before restoring it.');
+  return restoreCarBeforeMarketplace(i,tier);
+};
+const consignCarBeforeMarketplace=window.consignCar;
+window.consignCar=i=>{
+  const car=state.inventory[Number(i)];
+  if(car&&state.playerMarketListings.some(item=>item.sourceVehicleId===marketVehicleKey(car)))return alert('Remove this car’s marketplace listing before consigning it to auction.');
+  return consignCarBeforeMarketplace(i);
+};
+window.sellCar=i=>{state.screen='marketplace';render()};
+window.sellStored=()=>alert('Retrieve the vehicle to your garage before listing it on the marketplace.');
+render();
+
 })();</script></body></html>
