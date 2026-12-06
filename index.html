@@ -350,10 +350,10 @@ function checkWantedMatches(){
   state.wantedMatches=state.wantedMatches.slice(0,60);
 }
 
-function postWantedListing(vehicleName,budget,minCondition){
+function postWantedListing(vehicleSelection,budget,minCondition){
   ensureMarketplaceState();
-  const label=String(vehicleName||'').trim().toLowerCase();
-  const car=CARS.find(item=>(item.year+' '+item.make+' '+item.model).toLowerCase()===label);
+  const selection=String(vehicleSelection||'').trim(),label=selection.toLowerCase();
+  const car=CARS.find(item=>String(item.id)===selection)||CARS.find(item=>(item.year+' '+item.make+' '+item.model).toLowerCase()===label);
   if(!car)return alert('Choose an exact vehicle from the catalogue suggestions.');
   if(state.wantedListings.filter(item=>item.status==='active').length>=3)return alert('You can have up to three active Wanted Listings.');
   if(state.wantedListings.some(item=>item.status==='active'&&String(item.targetVehicleId)===String(car.id)))return alert('You already have an active Wanted Listing for this exact vehicle.');
@@ -366,6 +366,24 @@ function postWantedListing(vehicleName,budget,minCondition){
   checkWantedMatches();
   state.log.unshift('Wanted Listing posted for '+wanted.display+' up to '+fmt(wanted.maxBudget)+'.');
   save();render();
+}
+
+function updateWantedModels(){
+  const manufacturer=document.getElementById('wanted-manufacturer'),model=document.getElementById('wanted-model'),year=document.getElementById('wanted-year');
+  if(!manufacturer||!model||!year)return;
+  const make=manufacturer.value;
+  const models=[...new Set(CARS.filter(car=>car.make===make).map(car=>car.model))].sort((a,b)=>a.localeCompare(b));
+  model.innerHTML='<option value="">'+(make?'Choose model':'Choose manufacturer first')+'</option>'+models.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('');
+  model.disabled=!make;
+  year.innerHTML='<option value="">Choose model first</option>';
+  year.disabled=true;
+}
+function updateWantedYears(){
+  const manufacturer=document.getElementById('wanted-manufacturer'),model=document.getElementById('wanted-model'),year=document.getElementById('wanted-year');
+  if(!manufacturer||!model||!year)return;
+  const matches=CARS.filter(car=>car.make===manufacturer.value&&car.model===model.value).sort((a,b)=>a.year-b.year||Number(a.id)-Number(b.id));
+  year.innerHTML='<option value="">'+(model.value?'Choose year':'Choose model first')+'</option>'+matches.map(car=>'<option value="'+esc(car.id)+'">'+esc(car.year)+'</option>').join('');
+  year.disabled=!model.value;
 }
 
 function removeWantedListing(id){
@@ -575,14 +593,17 @@ function wantedBoardMarkup(){
     const current=state.marketplaceListings.find(listing=>listing.marketListingId===match.marketListingId),wanted=state.wantedListings.find(item=>item.id===match.wantedId);
     return '<article class="card market-notice"><div class="cardbody"><h3>Wanted match · '+esc(match.vehicle)+'</h3><p>Seller asks '+fmt(match.askingPrice)+' · your budget '+fmt(match.budget)+' · condition '+Math.round(match.condition)+'/100'+(match.askingPrice>match.budget?' · over budget, but you can try haggling.':'')+'</p><p>'+(current?'Seller patience: '+marketSellerMood(current):'This seller listing has gone. Your Wanted Listing remains active until it expires.')+'</p>'+(current?'<button data-market-action="show-wanted-match" data-market-id="'+esc(match.marketListingId)+'">View this listing</button>':'')+' <button class="secondary" data-market-action="dismiss-wanted-match" data-market-id="'+esc(match.id)+'">Dismiss alert</button></div></article>';
   }).join('');
-  const options=CARS.map(car=>'<option value="'+esc(car.year+' '+car.make+' '+car.model)+'"></option>').join('');
+  const manufacturers=[...new Set(CARS.map(car=>car.make))].sort((a,b)=>a.localeCompare(b));
   state.wantedMatches.filter(match=>match.status==='new').forEach(match=>{match.status='seen'});
-  return '<section class="wanted-board"><div class="notice"><h2>Wanted Listings</h2><p>Post the exact catalogue car you are looking for. Set your maximum budget and minimum condition. Sellers respond over in-game days; matches can be above budget and may need haggling.</p><p>'+active.length+'/3 active Wanted Listings · free to post · open for 28 in-game days</p><div class="market-actions"><label>Vehicle <input type="text" list="wanted-vehicle-options" id="wanted-vehicle" placeholder="Search year, make and model" autocomplete="off"></label><datalist id="wanted-vehicle-options">'+options+'</datalist><label>Maximum budget <input type="number" min="250" step="250" id="wanted-budget" value="'+Math.max(250,Math.floor(state.cash/250)*250)+'"></label><label>Minimum condition <input type="number" min="0" max="100" step="5" id="wanted-condition" value="40"></label><button data-market-action="post-wanted" '+(active.length>=3?'disabled':'')+'>Post Wanted Listing</button></div></div><h3 class="section">Your open and previous requests</h3><div class="grid">'+(wantedCards||'<p class="muted">No Wanted Listings yet.</p>')+'</div><h3 class="section">Matching sellers</h3><div class="grid">'+(matchCards||'<p class="muted">No matches yet. We will notify you when a matching seller appears.</p>')+'</div></section>';
+  return '<section class="wanted-board"><div class="notice"><h2>Wanted Listings</h2><p>Choose a manufacturer, model and year from the catalogue. Set your maximum budget and minimum condition. Sellers respond over in-game days; matches can be above budget and may need haggling.</p><p>'+active.length+'/3 active Wanted Listings · free to post · open for 28 in-game days</p><div class="market-actions"><label>Manufacturer <select id="wanted-manufacturer" onchange="updateWantedModels()"><option value="">Choose manufacturer</option>'+manufacturers.map(make=>'<option value="'+esc(make)+'">'+esc(make)+'</option>').join('')+'</select></label><label>Model <select id="wanted-model" onchange="updateWantedYears()" disabled><option value="">Choose manufacturer first</option></select></label><label>Year <select id="wanted-year" disabled><option value="">Choose model first</option></select></label><label>Maximum budget <input type="number" min="250" step="250" id="wanted-budget" value="'+Math.max(250,Math.floor(state.cash/250)*250)+'"></label><label>Minimum condition <input type="number" min="0" max="100" step="5" id="wanted-condition" value="40"></label><button data-market-action="post-wanted" '+(active.length>=3?'disabled':'')+'>Post Wanted Listing</button></div></div><h3 class="section">Your open and previous requests</h3><div class="grid">'+(wantedCards||'<p class="muted">No Wanted Listings yet.</p>')+'</div><h3 class="section">Matching sellers</h3><div class="grid">'+(matchCards||'<p class="muted">No matches yet. We will notify you when a matching seller appears.</p>')+'</div></section>';
+}
+function activePotentialCustomers(){
+  return state.marketNotifications.filter(note=>note.status==='pending'&&state.playerMarketListings.some(listing=>listing.id===note.listingId&&listing.sourceVehicleId===note.sourceVehicleId)&&state.inventory.some(car=>marketVehicleKey(car)===note.sourceVehicleId));
 }
 function marketplaceView(){
   ensureMarketplaceListings(false);
-  const pending=state.marketNotifications.filter(note=>note.status==='pending');
-  const notifications=state.marketNotifications.slice(0,12);
+  const notifications=activePotentialCustomers().slice(0,12);
+  const pending=notifications;
   const ownListings=state.playerMarketListings.map(listing=>{
     const car=state.inventory.find(item=>marketVehicleKey(item)===listing.sourceVehicleId);
     if(!car)return '';
@@ -599,15 +620,16 @@ function marketplaceView(){
     const counter=listing.lastCounter?'<p class="market-counter">Seller counter-offer: <b>'+fmt(listing.lastCounter)+'</b> <button class="secondary" data-market-action="accept-counter" data-market-id="'+esc(listing.marketListingId)+'">Accept counter</button></p>':'';
     return '<article class="card" id="market-listing-'+esc(listing.marketListingId)+'">'+image(listing)+'<div class="cardbody"><h3>'+esc(listing.year+' '+listing.make+' '+listing.model)+'</h3>'+(listing.wantedRequestId?'<span class="tag">Seller responded to Wanted Listing</span>':'')+'<p><b>Asking '+fmt(listing.askingPrice)+'</b> · estimate '+fmt(fair)+' · <span class="market-price-tag">'+tag+'</span></p><p>'+marketDemandLabel(listing)+' · specialist interest '+(marketNicheScore(listing)>=48?'strong':marketNicheScore(listing)>=25?'possible':'limited')+'</p><p>Condition '+Math.round(listing.condition)+'/100 · provenance '+Math.round(listing.provenance)+'/100</p><label class="market-patience">Seller patience: '+mood+' <progress value="'+listing.patience+'" max="'+listing.maxPatience+'"></progress> '+listing.patience+'/'+listing.maxPatience+'</label>'+counter+'<div class="market-actions"><label>Your offer <input type="number" min="250" step="250" id="seller-offer-'+esc(listing.marketListingId)+'" value="'+marketRound(Math.min(listing.askingPrice-250,listing.lastCounter||listing.askingPrice*.88))+'"></label><button data-market-action="offer" data-market-id="'+esc(listing.marketListingId)+'" '+(listing.patience<=0?'disabled':'')+'>Make offer</button><button class="secondary" data-market-action="buy-now" data-market-id="'+esc(listing.marketListingId)+'">Buy at asking price</button></div></div></article>';
   }).join('');
-  return '<div class="notice"><h2>Vehicle Marketplace</h2><p>Buy privately and negotiate with sellers. Prices vary: some are keenly priced, others are optimistic. Offers depend on condition, provenance, broad demand and specialist interest.</p><p>Cash available: <b>'+fmt(state.cash)+'</b> · Listings can sell to other buyers, expire, and be replaced as weeks pass.</p></div>'+wantedBoardMarkup()+(pending.length?'<div class="market-alert"><b>'+pending.length+' potential customer notification(s)</b><p>Review offers, counter, accept or decline. A customer never buys your car without your agreement.</p></div>':'')+'<h2 class="section">Potential customers for your cars</h2><div class="grid">'+(notifications.length?notifications.map(marketplaceNotificationMarkup).join(''):'<p class="muted">No marketplace enquiries yet. Private listings can attract broader buyers or marque specialists as days pass.</p>')+'</div><h2 class="section">Your private listings</h2><div class="grid">'+(ownListings||'<p class="muted">You have no private listings. List a garage car below to invite offers.</p>')+'</div><h2 class="section">List one of your cars</h2><div class="grid">'+(ownCars||'<p class="muted">No cars are currently available to list privately.</p>')+'</div><h2 class="section">Cars available from other sellers</h2><div class="grid">'+(npcListings||'<p class="muted">No active listings. More will appear as the market turns over.</p>')+'</div>';
+  return '<div class="notice"><h2>Vehicle Marketplace</h2><p>Week '+state.week+' · Day '+state.day+'</p><p>Buy privately and negotiate with sellers. Prices vary: some are keenly priced, others are optimistic. Offers depend on condition, provenance, broad demand and specialist interest.</p><p>Cash available: <b>'+fmt(state.cash)+'</b> · Listings can sell to other buyers, expire, and be replaced as weeks pass.</p><button data-market-action="advance-day" '+(state.auction?'disabled title="Finish or leave the auction before advancing the day"':'')+'>Advance one day</button></div>'+wantedBoardMarkup()+(pending.length?'<div class="market-alert"><b>'+pending.length+' potential customer notification(s)</b><p>Review offers, counter, accept or decline. A customer never buys your car without your agreement.</p></div>':'')+'<h2 class="section">Potential customers for your cars</h2><div class="grid">'+(notifications.length?notifications.map(marketplaceNotificationMarkup).join(''):'<p class="muted">No active potential customers. Private listings can attract buyers as days pass.</p>')+'</div><h2 class="section">Your private listings</h2><div class="grid">'+(ownListings||'<p class="muted">You have no private listings. List a garage car below to invite offers.</p>')+'</div><h2 class="section">List one of your cars</h2><div class="grid">'+(ownCars||'<p class="muted">No cars are currently available to list privately.</p>')+'</div><h2 class="section">Cars available from other sellers</h2><div class="grid">'+(npcListings||'<p class="muted">No active listings. More will appear as the market turns over.</p>')+'</div>';
 }
 function marketplaceClick(event){
   const button=event.target.closest?.('[data-market-action]');
   if(!button)return;
   event.preventDefault();
   const action=button.dataset.marketAction,id=button.dataset.marketId;
-  if(action==='post-wanted'){
-    postWantedListing(document.getElementById('wanted-vehicle')?.value,document.getElementById('wanted-budget')?.value,document.getElementById('wanted-condition')?.value);
+  if(action==='advance-day')window.advanceDay();
+  else if(action==='post-wanted'){
+    postWantedListing(document.getElementById('wanted-year')?.value,document.getElementById('wanted-budget')?.value,document.getElementById('wanted-condition')?.value);
   }else if(action==='remove-wanted')removeWantedListing(id);
   else if(action==='dismiss-wanted-match'){
     const match=state.wantedMatches.find(item=>item.id===id);
@@ -640,7 +662,7 @@ function marketplaceNavMarkup(){
   const yardButton=/(<button\b[^>]*data-screen="home"[^>]*>[\s\S]*?<\/button>)/;
   nav.innerHTML=yardButton.test(nav.innerHTML)?nav.innerHTML.replace(yardButton,match=>match+button):nav.innerHTML+button;
 }
-function marketplaceUnreadCount(){return state.marketNotifications.filter(note=>note.status==='pending').length+state.wantedMatches.filter(match=>match.status==='new').length}
+function marketplaceUnreadCount(){return activePotentialCustomers().length+state.wantedMatches.filter(match=>match.status==='new').length}
 function marketplaceHomeAlert(){
   const count=marketplaceUnreadCount();
   return count?'<div class="market-alert"><b>'+count+' marketplace notification(s)</b> · <button data-screen="marketplace">View buyers and wanted matches</button></div>':'';
@@ -658,6 +680,10 @@ render=function(){
 };
 window.render=render;
 document.addEventListener('click',marketplaceClick);
+document.addEventListener('change',event=>{
+  if(event.target?.id==='wanted-manufacturer')updateWantedModels();
+  else if(event.target?.id==='wanted-model')updateWantedYears();
+});
 
 window.listPlayerCar=listPlayerCar;
 window.removePlayerMarketListing=removePlayerMarketListing;
@@ -668,6 +694,8 @@ window.replyToMarketplaceCustomer=replyToMarketplaceCustomer;
 window.marketplaceView=marketplaceView;
 window.postWantedListing=postWantedListing;
 window.removeWantedListing=removeWantedListing;
+window.updateWantedModels=updateWantedModels;
+window.updateWantedYears=updateWantedYears;
 
 const advanceDayBeforeMarketplace=window.advanceDay;
 window.advanceDay=function(){
